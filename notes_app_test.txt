@@ -1,0 +1,50 @@
+Which files are there in the Notes app?
+1. App.jsx
+2. supabaseClient.js
+3. main.jsx
+4. Home.jsx
+5. Protected.jsx
+6. SignIn.jsx
+7. SignUp.jsx
+8. useAuthStore.js
+9. Notes.jsx
+10. useNotesStore.js
+11. Session.jsx
+
+2. What is the need for those files?
+- App.jsx provides the dashboard layout and logout action.
+- supabaseClient.js connects the app to Supabase.
+- main.jsx starts React and sets up the app’s pages and routes.
+- Home.jsx displays the landing page with links to Sign In and Sign Up.
+- Protected.jsx restricts the dashboard to signed-in users.
+- SignIn.jsx collects login details and signs the user in.
+- SignUp.jsx collects registration details and creates an account.
+- useAuthStore.js holds authentication state and handles sign-up, sign-in, and sign-out.
+- Notes.jsx displays notes and provides controls to create, edit, and delete them.
+- useNotesStore.js holds the notes state and handles note operations in the database.
+- Session.jsx checks whether a user is already signed in and tracks authentication changes.
+
+
+3. What is written in each file?
+- App.jsx contains the dashboard header, the signed-in user’s name, the Notes page, and logout handling.
+- supabaseClient.js creates the Supabase connection using the project URL and anonymous key.
+- main.jsx contains the React setup, route definitions, notification setup, and session initialization.
+- Home.jsx contains the landing page and navigation buttons.
+- Protected.jsx checks the login state and either shows the dashboard or redirects the user to Sign In.
+- SignIn.jsx contains the login form, input checks, and sign-in action.
+- SignUp.jsx contains the registration form, password checks, and account creation action.
+- useAuthStore.js contains the authentication state and Supabase actions for creating an account, signing in, and signing out.
+- Notes.jsx contains the notes form and list, with handlers for loading, creating, editing, cancelling edits, and deleting notes.
+- useNotesStore.js contains the notes state and database operations for fetching, adding, updating, and deleting notes.
+- Session.jsx contains the code that restores an existing Supabase session and responds to login changes.
+
+4. What is the flow of the system?
+1. The browser loads the app, and main.jsx starts React and sets up the routes.
+2. Session.jsx checks whether the user is already signed in.
+3. The visitor opens the Home page and chooses Sign Up or Sign In.
+4. The form calls useAuthStore.js, which uses supabaseClient.js to communicate with Supabase.
+5. After a successful sign-in, the app opens the dashboard. Protected.jsx checks that the user is signed in.
+6. App.jsx displays the dashboard and loads Notes.jsx.
+7. Notes.jsx uses useNotesStore.js to fetch and display the user’s notes.
+8. When the user creates, edits, or deletes a note, useNotesStore.js updates Supabase and the displayed notes.
+9. When the user logs out, the app signs them out and returns them to the Home page.
